@@ -1,19 +1,18 @@
- const mysql = require('mysql2');
- 
- const connection = mysql.createConnection({
-     host: 'localhost',
-     user: 'root',
-     password: '@dbquery123',
-     database: 'busbooking'
-     })
- 
- connection.connect((err)=>{
-     if(err){
-         console.log(err);
-         return;
-     }
-     console.log('Connection created');
- 
- })
+ const {Sequelize} = require('sequelize');
+const sequelize = new Sequelize('busbooking','root','@dbquery123',{
+    host:'localhost',
+    dialect:'mysql'
+});
 
- module.exports = connection;
+(async()=>{
+    try{
+        await sequelize.authenticate();
+        console.log('Connection to database formed.');
+    }
+    catch(err){
+        console.log(err);
+    }
+})();
+
+
+ module.exports = sequelize;
