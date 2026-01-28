@@ -1,33 +1,26 @@
-const db = require('../util/database');
+const {Users} = require('../model/dataset');
 
-const getUsers = (req,res)=>{
-    const getUserQuery = `select * from users`;
-    db.execute(getUserQuery, (err,result)=>{
-        if(err){
-            console.log(err.message);
-            res.status(500).send(err.message);
-            return;
-        }
-
-        console.log('Users fetched');
-        res.status(200).send(result);
-    })
+const getUsers = async(req,res)=>{
+    try{
+        const user = await Users.findAll();
+        return res.status(200).send(user);
+    }
+    catch(err){
+        console.log(err);
+        res.status(500).send(err.message);
+    }
 }
 
-const postUsers = (req,res)=>{
-    console.log(req.body);
-    const {name,email} = req.body;
-    const insertUserQuery = `insert into users(name,email) values(?,?)`;
-     db.execute(insertUserQuery , [name,email], (err)=>{
-        if(err){
-            console.log(err.message);
-            res.status(500).send(err.message);
-            return;
-        }
-
-        console.log('User added');
-        res.status(200).send(`User with name ${name} added.`);
-     })
+const postUsers = async(req,res)=>{
+    try{
+        const {name,email} = req.body;
+        await Users.create({name,email});
+        return res.status(200).send(`User with name:${name} added.`);
+    }
+    catch(err){
+        console.log(err.message);
+        res.status(500).send(err.message);
+    }
 }
 
-module.exports = { getUsers , postUsers };
+module.exports = {getUsers,postUsers};

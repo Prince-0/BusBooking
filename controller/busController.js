@@ -1,33 +1,35 @@
-const db = require('../util/database');
+const {Buses} = require('../model/dataset');
+const {Op} = require('sequelize');
 
-const getBusAvailSeats = (req,res)=>{
-    const {seats} = req.params;
-    const getUserQuery = `select * from buses where availableSeats > ?`;
-        db.execute(getUserQuery, [seats] , (err,result)=>{
-            if(err){
-                console.log(err.message);
-                res.status(500).send(err.message);
-                return;
+const getBusAvailSeats = async(req,res)=>{
+    try{
+        const minSeats = Number(req.params.seats);
+        const {id} = req.params;
+        const bus = await Buses.findAll({
+            where: {
+                availableSeats: {
+                [Op.gt]: minSeats
+                }
             }
-    
-            console.log('available seats in buses');
-            res.status(200).send(result);
-        })
+        });
+        return res.status(200).send(bus);
+    }
+    catch(err){
+        console.log(err.message);
+        res.status(500).send(err.message);
+    }
 }
 
-const postBuses = (req,res)=>{
-    const {busNumber , totalSeats , availableSeats} = req.body;
-    const insertUserQuery = `insert into buses(busNumber, totalSeats, availableSeats) values(?,?,?)`;
-     db.execute(insertUserQuery , [busNumber , totalSeats , availableSeats], (err)=>{
-        if(err){
-            console.log(err.message);
-            res.status(500).send(err.message);
-            return;
-        }
-
-        console.log('Bus data added.');
-        res.status(200).send(`Bus with bus number ${busNumber} added.`);
-     })
+const postBuses = async(req,res)=>{
+    try{
+        const {busNumber,totalSeats,availableSeats} = req.body;
+        await Buses.create({busNumber,totalSeats,availableSeats});
+        return res.status(200).send(`Bus with busNo.:${busNumber} is added.`);
+    }
+    catch(err){
+        console.log(err.message);
+        res.status(500).send(err.message);
+    }
 }
 
-module.exports = { getBusAvailSeats , postBuses };
+module.exports = {getBusAvailSeats , postBuses};

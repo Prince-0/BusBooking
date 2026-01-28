@@ -14,8 +14,9 @@ app.use('/buses',busRouter);
 
 app.get('/',(req,res)=>{
     res.send('BusBooking');
-})
+});
 
+/*
 db.sync({force:false}).then(()=>{
     app.listen(3000,(err)=>{
         console.log('Server Started.');
@@ -24,22 +25,23 @@ db.sync({force:false}).then(()=>{
 .catch((err)=>{
     console.log(err);
 })
+*/
 
-/*(async () => {
+(async () => {
   try {
     await db.authenticate();
-    console.log('Connection to database formed.');
+    console.log('DB connected');
 
     await db.sync({ force: false });
-    console.log('Database synced.');
+    console.log('DB synced');
 
     app.listen(3000, () => {
-      console.log('Server Started.');
+      console.log('Server started');
     });
-  }
-  catch(err) {
+  } catch (err) {
     console.error(err);
   }
 })();
-*/
+
+
 
