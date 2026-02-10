@@ -1,27 +1,6 @@
 const {Sequelize , DataTypes} = require('sequelize');
 const sequelize = require('../util/database');
 
-const Users = sequelize.define('users',{
-    id:{
-        type:DataTypes.INTEGER,
-        primaryKey:true,
-        allowNull:false,
-        autoIncrement:true
-    },
-    name:{
-        type:DataTypes.STRING,
-        allowNull:false
-    },
-    email:{
-        type:DataTypes.STRING,
-        allowNull:false
-    }   
-},
-    {
-        timestamps:false
-    }
-)
-
 const Buses = sequelize.define('buses',{
     id:{
         type:DataTypes.INTEGER,
@@ -50,4 +29,4 @@ const Buses = sequelize.define('buses',{
     }
 )
 
-module.exports = {Users, Buses};
+module.exports = Buses;

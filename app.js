@@ -4,7 +4,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 const db = require('./util/database');
-const model = require('./model/dataset');
+require('./model');
 
 const userRouter = require('./route/userRouter');
 const busRouter = require('./route/busRouter');

@@ -1,4 +1,4 @@
-const {Buses} = require('../model/dataset');
+const {Buses} = require('../model/bus');
 const {Op} = require('sequelize');
 
 const getBusAvailSeats = async(req,res)=>{

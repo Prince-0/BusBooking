@@ -4,4 +4,4 @@ const sequelize = new Sequelize('busbooking','root','@dbquery123',{
     dialect:'mysql'
 });
 
- module.exports = sequelize;
+module.exports = sequelize;

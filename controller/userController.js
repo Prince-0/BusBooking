@@ -1,4 +1,4 @@
-const {Users} = require('../model/dataset');
+const {Users} = require('../model/user');
 
 const getUsers = async(req,res)=>{
     try{
